@@ -16,25 +16,34 @@
     $where = strcasecmp($location, $workType) === 0 || ! $workType ? $location : "{$location} ({$workType})";
     $canApply = $applyStatus['can_apply'] ?? true;
     $components = $p->match_data['components'] ?? [];
+    $postedAt = $p->created_at ? $p->created_at->locale('id')->diffForHumans() : null;
 @endphp
-<article class="project-card has-cover js-detail-card pcard {{ $p->promotion_id ? 'is-sponsored' : '' }}"
+<article class="project-card js-detail-card pcard {{ $p->promotion_id ? 'is-sponsored' : '' }}"
     @if($p->promotion_id) data-promo-id="{{ $p->promotion_id }}" data-placement="list" @endif>
-    <div class="project-cover">
-        <img src="{{ $p->cover_url }}" alt="" loading="lazy">
-        @if($p->promotion_id)
-            <span class="tdg-pill sponsor">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-                Dipromosikan
+    <header class="pcard-head">
+        <div class="pcard-logo">
+            <img src="{{ $p->cover_url }}" alt="" loading="lazy">
+        </div>
+        <div class="pcard-headtext">
+            <h3 class="pcard-title">{{ $p->title }}</h3>
+            <span class="pcard-provider">
+                {{ $p->provider_name }}
             </span>
-        @endif
-        <span class="match-score-badge pcard-score {{ $scoreClass }}">{{ $p->match_score }}% Cocok</span>
-    </div>
+        </div>
+        <span class="match-score-badge pcard-score {{ $scoreClass }}" title="Skor kecocokan dengan profilmu">{{ $p->match_score }}%</span>
+    </header>
+
+    @if($p->promotion_id)
+        <span class="tdg-pill sponsor pcard-sponsor">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
+            Dipromosikan
+        </span>
+    @endif
 
     <div class="pcard-body">
-        <span class="pcard-provider">{{ $p->provider_name }}</span>
-        <h3 class="pcard-title">{{ $p->title }}</h3>
-
-        @include('talent.partials.provider-rating', ['rating' => $p->provider_rating ?? null, 'count' => $p->provider_rating_count ?? 0, 'class' => 'pcard-rating'])
+        <p class="pcard-line">
+            {{ $p->category ?: 'Proyek' }} <span class="pcard-dot">-</span> Kompensasi: <strong>{{ $p->compensation ?: 'Sesuai kesepakatan' }}</strong>
+        </p>
 
         <p class="pcard-desc">{{ $p->description }}</p>
 
@@ -91,10 +100,12 @@
         @endif
     </div>
 
-    <div class="pcard-footer">
-        <div class="pcard-comp">
-            <small>Kompensasi</small>
-            <strong>{{ $p->compensation ?: 'Sesuai kesepakatan' }}</strong>
+    <footer class="pcard-footer">
+        <div class="pcard-foot-row">
+            @include('talent.partials.provider-rating', ['rating' => $p->provider_rating ?? null, 'count' => $p->provider_rating_count ?? 0, 'class' => 'pcard-rating'])
+            @if($postedAt)
+                <span class="pcard-posted">Diposting {{ $postedAt }}</span>
+            @endif
         </div>
         <button type="button"
             class="btn {{ $canApply ? 'btn-primary' : 'btn-secondary' }} pcard-cta js-detail-trigger {{ $p->promotion_id ? 'js-promo-cta' : '' }}"
@@ -102,5 +113,5 @@
             {{ $canApply ? 'Lihat Detail & Lamar' : 'Lihat Detail' }}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-    </div>
+    </footer>
 </article>

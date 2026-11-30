@@ -8,19 +8,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/talent.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/talent.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/tandang-features.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/tandang-dialog.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/talent-redesign.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/talent-solid.css') }}?v=1">
     @stack('styles')
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 </head>
 <body>
+    @php
+        $tUser = Auth::user();
+        $tInitial = strtoupper(substr($tUser->name ?? 'T', 0, 1));
+        $mainNav = [
+            ['route' => 'talent.beranda',     'match' => 'talent.beranda',     'label' => 'Beranda'],
+            ['route' => 'talent.cari',        'match' => 'talent.cari',        'label' => 'Cari Proyek'],
+            ['route' => 'talent.rekomendasi', 'match' => 'talent.rekomendasi', 'label' => 'Rekomendasi'],
+            ['route' => 'talent.lamaran',     'match' => 'talent.lamaran',     'label' => 'Lamaran Saya'],
+            ['route' => 'talent.riwayat',     'match' => 'talent.riwayat*',    'label' => 'Riwayat'],
+        ];
+    @endphp
     <div class="app-shell">
-        <!-- Sidebar -->
-        <aside class="app-sidebar">
-            <a href="{{ route('talent.beranda') }}" class="sidebar-logo">
+        <!-- Top Navigation -->
+        <header class="app-topnav">
+            <a href="{{ route('talent.beranda') }}" class="sidebar-logo topnav-logo">
                 <div class="logo-bars">
                     <span class="logo-bar bar-1"></span>
                     <span class="logo-bar bar-2"></span>
@@ -29,70 +42,59 @@
                 <span class="logo-text">TANDANG</span>
             </a>
 
-            <div class="role-badge-tag">TALENTA MUDA</div>
-
-            <nav class="sidebar-nav">
-                <a href="{{ route('talent.beranda') }}" class="{{ request()->routeIs('talent.beranda') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    <span>Beranda</span>
-                </a>
-                <a href="{{ route('talent.rekomendasi') }}" class="{{ request()->routeIs('talent.rekomendasi') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                    <span>Rekomendasi Proyek</span>
-                </a>
-                <a href="{{ route('talent.cari') }}" class="{{ request()->routeIs('talent.cari') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <span>Cari Proyek</span>
-                </a>
-                <a href="{{ route('talent.lamaran') }}" class="{{ request()->routeIs('talent.lamaran') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                    <span>Lamaran Saya</span>
-                </a>
-                <a href="{{ route('talent.riwayat') }}" class="{{ request()->routeIs('talent.riwayat*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
-                    <span>Riwayat & Penilaian</span>
-                </a>
-                <a href="{{ route('talent.profil') }}" class="{{ request()->routeIs('talent.profil*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <span>Profil & Portofolio</span>
-                </a>
-                <a href="{{ route('talent.verifikasi') }}" class="{{ request()->routeIs('talent.verifikasi*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
-                    <span>Verifikasi</span>
-                </a>
-                <a href="{{ route('talent.asesmen') }}" class="{{ request()->routeIs('talent.asesmen*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 18h6"/><path d="M9 10h6"/></svg>
-                    <span>Asesmen Gaya Kerja</span>
-                </a>
+            <nav class="topnav-links" aria-label="Navigasi utama">
+                @foreach($mainNav as $item)
+                    <a href="{{ route($item['route']) }}" class="{{ request()->routeIs($item['match']) || ($item['route'] === 'talent.beranda' && request()->is('talent/beranda')) ? 'active' : '' }}">{{ $item['label'] }}</a>
+                @endforeach
             </nav>
 
-            <div class="sidebar-footer">
-                <div class="user-snippet">
-                    <div class="user-avatar">
-                        {{ strtoupper(substr(Auth::user()->name ?? 'T', 0, 1)) }}
-                    </div>
-                    <div class="user-info">
-                        <div class="name">{{ Auth::user()->name }}</div>
-                        <div class="role">Talenta Muda</div>
-                    </div>
-                </div>
+            <div class="topnav-actions">
+                <a href="{{ route('talent.verifikasi') }}" class="topnav-icon {{ request()->routeIs('talent.verifikasi*') ? 'active' : '' }}" title="Verifikasi" aria-label="Verifikasi">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </a>
+                <a href="{{ route('talent.asesmen') }}" class="topnav-icon {{ request()->routeIs('talent.asesmen*') ? 'active' : '' }}" title="Asesmen Gaya Kerja" aria-label="Asesmen Gaya Kerja">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 18h6"/><path d="M9 10h6"/></svg>
+                </a>
+                <a href="{{ route('talent.profil') }}" class="topnav-icon {{ request()->routeIs('talent.profil*') ? 'active' : '' }}" title="Profil & Portofolio" aria-label="Profil & Portofolio">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+                </a>
 
-                <form action="{{ route('logout') }}" method="POST"
-                      data-confirm="Apakah Anda yakin ingin keluar dari sesi akun Talenta Muda saat ini?"
-                      data-confirm-title="Keluar dari Akun?"
-                      data-confirm-type="danger"
-                      data-confirm-btn="Ya, Keluar Akun">
-                    @csrf
-                    <button type="submit" class="btn-logout">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-                        <span>Keluar</span>
-                    </button>
-                </form>
+                <span class="topnav-divider" aria-hidden="true"></span>
+
+                <details class="topnav-user">
+                    <summary aria-label="Menu akun">
+                        <span class="user-avatar">{{ $tInitial }}</span>
+                    </summary>
+                    <div class="topnav-menu">
+                        <div class="user-snippet">
+                            <div class="user-avatar">{{ $tInitial }}</div>
+                            <div class="user-info">
+                                <div class="name">{{ $tUser->name }}</div>
+                                <div class="role">Talenta Muda</div>
+                            </div>
+                        </div>
+                        <a href="{{ route('talent.profil') }}">Profil & Portofolio</a>
+                        <a href="{{ route('talent.verifikasi') }}">Verifikasi</a>
+                        <a href="{{ route('talent.asesmen') }}">Asesmen Gaya Kerja</a>
+                        <form action="{{ route('logout') }}" method="POST"
+                              data-confirm="Apakah Anda yakin ingin keluar dari sesi akun Talenta Muda saat ini?"
+                              data-confirm-title="Keluar dari Akun?"
+                              data-confirm-type="danger"
+                              data-confirm-btn="Ya, Keluar Akun">
+                            @csrf
+                            <button type="submit" class="btn-logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                                <span>Keluar</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
             </div>
-        </aside>
+        </header>
 
         <!-- Main Content -->
         <main class="app-main">
+            <div class="app-surface">
             @if(session('success'))
                 <div class="alert alert-success">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -122,10 +124,19 @@
             @endif
 
             @yield('content')
+            </div>
         </main>
     </div>
 
     <script src="{{ asset('js/tandang-dialog.js') }}"></script>
+    <script>
+        // Tutup menu akun saat klik di luar.
+        document.addEventListener('click', function (e) {
+            document.querySelectorAll('.topnav-user[open]').forEach(function (d) {
+                if (!d.contains(e.target)) d.removeAttribute('open');
+            });
+        });
+    </script>
     @stack('scripts')
 </body>
 </html>

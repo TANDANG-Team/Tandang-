@@ -918,7 +918,6 @@ body {
     right: 0;
     bottom: 0;
     background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
     display: none;
     place-items: center;
     z-index: 50;

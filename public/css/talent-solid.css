@@ -1,0 +1,347 @@
+/* =====================================================================
+   TANDANG — Tema Solid / Flat (area Talenta)
+   Pengganti talent-glass.css: tata letak sama, tetapi TANPA glassmorphism
+   (tanpa backdrop-filter, tanpa latar transparan, tanpa highlight kaca).
+   Dimuat paling akhir, menimpa talent-redesign.css.
+   ===================================================================== */
+:root {
+    --surface: #ffffff;
+    --surface-2: #f8f9fb;
+    --card-border: #e6e8ef;
+    --card-shadow: 0 1px 2px rgba(24, 34, 56, 0.05), 0 4px 14px -8px rgba(24, 34, 56, 0.10);
+    --card-shadow-hover: 0 2px 4px rgba(24, 34, 56, 0.06), 0 14px 30px -14px rgba(12, 80, 70, 0.22);
+}
+
+/* ---------- Latar polos ---------- */
+body {
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+/* ---------- Panel & kartu solid ---------- */
+.app-topnav,
+.finder-filter,
+.project-card.pcard,
+.project-card,
+.dash-card,
+.table-card,
+.assessment-box,
+.filter-bar,
+.rep-card,
+.eng-card,
+.finder-search__field,
+.finder-search__reset,
+.topnav-menu {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--card-shadow);
+}
+
+/* ---------- Navbar mengambang ---------- */
+.app-topnav {
+    top: 12px;
+    margin: 12px clamp(12px, 3vw, 40px) 16px;
+    border-radius: 20px;
+    padding: 12px 22px;
+}
+
+.topnav-links a:hover { background: var(--surface-2); }
+
+.topnav-links a.active {
+    background: var(--teal-light);
+    border-color: var(--primary-200);
+    box-shadow: none;
+}
+
+.topnav-icon:hover,
+.topnav-icon.active { background: var(--surface-2); }
+
+.topnav-divider { background: var(--line); }
+
+.topnav-menu > a:hover { background: var(--teal-light); }
+
+.btn-logout {
+    background: var(--surface);
+    border-color: var(--card-border);
+}
+
+/* ---------- Surface utama ---------- */
+.app-surface {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 28px;
+}
+
+/* ---------- Kartu & panel ---------- */
+.project-card.pcard:hover,
+.project-card.js-detail-card:hover {
+    background: var(--surface);
+    border-color: var(--primary-200);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.pcard-logo,
+.pcard-score {
+    background: var(--surface-2);
+    border-color: var(--card-border);
+}
+
+.match-score-badge.high { background: #ecfdf3; border-color: #abefc6; }
+.match-score-badge.medium { background: #fffaeb; border-color: #fedf89; }
+.match-score-badge.low { background: #f7f8fa; }
+
+.skill-tag,
+.pcard-skills .skill-tag {
+    background: var(--surface);
+    border-color: var(--primary-200);
+}
+
+.skill-tag.matched { background: var(--teal-light); }
+
+.pcard-breakdown { background: var(--surface-2); }
+
+/* Kartu status beranda: warna status solid */
+.verif-card.is-success { background: #ecfdf5; }
+.verif-card.is-warning { background: #fffbeb; }
+.verif-card.is-danger  { background: #fef2f2; }
+
+.progress-bar-bg { background: #eceef3; }
+
+.data-table th { background: var(--surface-2); }
+.data-table tr:hover td { background: var(--surface-2); }
+
+/* ---------- Filter ---------- */
+.finder-box,
+.finder-select select,
+.finder-input input,
+.form-control,
+.filter-select,
+.search-input-wrap input {
+    background: var(--surface);
+    border-color: var(--card-border);
+}
+
+.finder-select select:focus,
+.finder-input input:focus,
+.form-control:focus {
+    background: var(--surface);
+}
+
+.finder-check__box { background-color: var(--surface); }
+
+.finder-stat {
+    background: var(--teal-light);
+    border: 1px solid var(--primary-200);
+}
+
+.salary-track {
+    background: #eceef3;
+    box-shadow: none;
+}
+
+.salary-bubble {
+    box-shadow: 0 4px 10px -4px rgba(15, 164, 143, 0.5);
+}
+
+/* ---------- Hero & pencarian ---------- */
+.finder-hero {
+    border: 1px solid var(--primary-200);
+    box-shadow: var(--card-shadow);
+    background: linear-gradient(90deg, #f0fbf9 0%, #e7f7f4 55%, #bfe9e0 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.finder-search__field:focus-within { background: var(--surface); }
+
+.finder-search__reset:hover { background: var(--surface-2); }
+
+/* ---------- Tombol ---------- */
+.btn {
+    border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+                box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+.btn:focus-visible {
+    outline: 2px solid rgba(15, 164, 143, 0.55);
+    outline-offset: 3px;
+}
+
+/* Utama: warna solid */
+.btn-primary {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px -2px rgba(15, 164, 143, 0.45);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(15, 164, 143, 0.55);
+}
+
+/* Sekunder: putih solid dengan border */
+.btn-secondary {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    color: var(--ink-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: #d5d8e2;
+    color: var(--navy);
+    transform: translateY(-1px);
+}
+
+/* Tombol kartu proyek: hijau muda, berubah solid saat kartu di-hover */
+.pcard-cta.btn {
+    padding: 10px 10px 10px 18px;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 14px;
+}
+
+.pcard-cta.btn-primary {
+    background: var(--teal-light);
+    border: 1px solid var(--primary-200);
+    color: var(--teal-dark);
+    box-shadow: none;
+}
+
+.pcard-cta svg {
+    width: 30px;
+    height: 30px;
+    padding: 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: var(--surface);
+    color: var(--teal-dark);
+    box-shadow: 0 1px 3px rgba(12, 80, 70, 0.15);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.pcard:hover .pcard-cta.btn-primary,
+.pcard-cta.btn-primary:focus-visible {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(15, 164, 143, 0.55);
+}
+
+.pcard:hover .pcard-cta.btn-primary svg {
+    background: var(--primary-dark);
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.pcard-cta.btn-secondary { color: var(--muted); }
+.pcard-cta.btn-secondary svg { color: var(--muted); }
+
+.finder-search__field .btn {
+    border-radius: 10px;
+    padding: 10px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .pcard-cta svg { transition: none; }
+    .btn-primary:hover:not(:disabled),
+    .btn-secondary:hover:not(:disabled) { transform: none; }
+}
+
+/* ---------- Komponen bersama (rating, riwayat, sponsored) ---------- */
+.rep-score[style] {
+    background: var(--surface-2) !important;
+    border-color: var(--card-border) !important;
+}
+
+.rep-score { box-shadow: none; }
+
+.rep-review {
+    background: var(--surface-2);
+    border-color: var(--card-border);
+}
+
+.tdg-btn.ghost,
+.sponsored-feature__meta span {
+    background: var(--surface);
+    border-color: var(--card-border);
+}
+
+.sponsored-feature {
+    background: var(--surface) !important;
+    border-color: var(--card-border) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--card-shadow);
+}
+
+/* ---------- Alert ---------- */
+.alert {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.alert-success { background: #d1fae5; }
+.alert-warning { background: #fef3c7; }
+.alert-danger  { background: #fee2e2; }
+.alert-info    { background: #e0f2fe; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+    background: rgba(24, 34, 56, 0.55);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.modal-box,
+.apply-modal {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.apply-modal .modal-header { border-bottom-color: var(--line); }
+
+.apply-col--side {
+    background: var(--surface-2);
+    border-left-color: var(--line);
+}
+
+.apply-form {
+    background: var(--surface);
+    border-top-color: var(--line);
+}
+
+.apply-summary,
+.apply-detail-box,
+.apply-slots,
+.apply-match,
+.apply-col--info .apply-match,
+.apply-hero .apply-cover {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+}
+
+.apply-match-head { background: var(--surface-2); }
+.apply-match-factor { border-color: var(--line) !important; }
+.apply-modal-close { background: var(--surface-2); }
+
+@media (max-width: 860px) {
+    .apply-modal .modal-header { background: var(--surface); }
+    .app-topnav { margin: 8px; top: 8px; }
+}

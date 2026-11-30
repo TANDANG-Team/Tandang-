@@ -13,81 +13,94 @@
             </button>
         </div>
 
-        <div id="modalCoverWrap" class="apply-cover" hidden>
-            <img id="modalCover" src="" alt="">
-        </div>
+        <div class="apply-layout">
+            <!-- Kolom kiri: informasi proyek -->
+            <section class="apply-col apply-col--info" aria-label="Detail proyek">
+                <div class="apply-hero">
+                    <div id="modalCoverWrap" class="apply-cover" hidden>
+                        <img id="modalCover" src="" alt="">
+                    </div>
 
-        <!-- Ringkasan proyek -->
-        <div class="apply-summary">
-            <span class="apply-summary-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            </span>
-            <div>
-                <h3 id="modalTitle"></h3>
-                <p id="modalSubtitle"></p>
-                <a id="modalProviderLink" class="apply-provider-link" href="#" hidden></a>
-            </div>
-        </div>
-
-        <p class="apply-intro">Pastikan informasi lamaranmu sudah sesuai sebelum dikirim. Profil dan portofolio akan otomatis dilampirkan.</p>
-
-        <p id="modalEyebrow" class="apply-eyebrow"></p>
-        <p id="modalDesc" class="apply-text"></p>
-
-        <div id="modalRespBlock">
-            <h4 class="apply-subhead">Tanggung jawab</h4>
-            <p id="modalResp" class="apply-text"></p>
-        </div>
-
-        <div id="modalSkills" class="apply-tags"></div>
-
-        <!-- Kompensasi, jadwal, batas daftar -->
-        <div class="apply-detail-box">
-            <b id="modalComp"></b>
-            <p id="modalWhere"></p>
-            <p id="modalDates"></p>
-            <p id="modalDeadline"></p>
-        </div>
-
-        <!-- Slot pelamar (aktif = menunggu + review + diterima; ditolak/dibatalkan tidak dihitung) -->
-        <div id="modalSlots" class="apply-slots" hidden>
-            <div class="apply-slots-head">
-                <span><strong>Slot pelamar</strong> <span id="modalSlotsText"></span></span>
-                <span id="modalSlotsRemaining" class="apply-muted"></span>
-            </div>
-            <div class="apply-slots-track"><div id="modalSlotsBar" class="apply-slots-bar"></div></div>
-        </div>
-
-        <!-- Rincian kecocokan -->
-        <div id="modalMatch" class="apply-match" hidden>
-            <div class="apply-match-head">
-                <div>
-                    <span id="modalMatchScore" class="apply-match-score"></span>
-                    <b>Cocok dengan profilmu</b>
+                    <!-- Ringkasan proyek -->
+                    <div class="apply-summary">
+                        <span class="apply-summary-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </span>
+                        <div>
+                            <h3 id="modalTitle"></h3>
+                            <p id="modalSubtitle"></p>
+                            <a id="modalProviderLink" class="apply-provider-link" href="#" hidden></a>
+                        </div>
+                    </div>
                 </div>
-                <small id="modalMatchNote"></small>
-            </div>
-            <div id="modalMatchFactors"></div>
+
+                <p class="apply-intro">Pastikan informasi lamaranmu sudah sesuai sebelum dikirim. Profil dan portofolio akan otomatis dilampirkan.</p>
+
+                <p id="modalEyebrow" class="apply-eyebrow"></p>
+                <p id="modalDesc" class="apply-text"></p>
+
+                <div id="modalRespBlock">
+                    <h4 class="apply-subhead">Tanggung jawab</h4>
+                    <p id="modalResp" class="apply-text"></p>
+                </div>
+
+                <div id="modalSkills" class="apply-tags"></div>
+
+                <!-- Rincian kecocokan -->
+                <div id="modalMatch" class="apply-match" hidden>
+                    <div class="apply-match-head">
+                        <div>
+                            <span id="modalMatchScore" class="apply-match-score"></span>
+                            <b>Cocok dengan profilmu</b>
+                        </div>
+                        <small id="modalMatchNote"></small>
+                    </div>
+                    <div id="modalMatchFactors" class="apply-match-grid"></div>
+                </div>
+            </section>
+
+            <!-- Kolom kanan: ringkasan & form lamaran -->
+            <aside class="apply-col apply-col--side" aria-label="Ringkasan lamaran">
+                <div class="apply-side-scroll">
+                    <!-- Kompensasi, jadwal, batas daftar -->
+                    <div class="apply-detail-box">
+                        <span class="apply-detail-label">Kompensasi</span>
+                        <b id="modalComp"></b>
+                        <p id="modalWhere"></p>
+                        <p id="modalDates"></p>
+                        <p id="modalDeadline"></p>
+                    </div>
+
+                    <!-- Slot pelamar (aktif = menunggu + review + diterima; ditolak/dibatalkan tidak dihitung) -->
+                    <div id="modalSlots" class="apply-slots" hidden>
+                        <div class="apply-slots-head">
+                            <span><strong>Slot pelamar</strong> <span id="modalSlotsText"></span></span>
+                            <span id="modalSlotsRemaining" class="apply-muted"></span>
+                        </div>
+                        <div class="apply-slots-track"><div id="modalSlotsBar" class="apply-slots-bar"></div></div>
+                    </div>
+                </div>
+
+                <!-- Form Apply (tombol selalu terlihat di bawah kolom) -->
+                <form id="applyForm" class="apply-form" method="POST" action="">
+                    @csrf
+                    <div id="applyInputs" class="form-group">
+                        <label for="message">Pesan lamaran (opsional)</label>
+                        <textarea name="message" id="message" class="form-control" rows="2" placeholder="Ceritakan singkat motivasi dan pengalaman relevanmu..."></textarea>
+                    </div>
+
+                    <div id="applyBlockedNotice" class="apply-blocked" role="status" hidden>
+                        <div id="applyBlockedLabel" class="apply-blocked-label"></div>
+                        <div id="applyBlockedMessage"></div>
+                    </div>
+
+                    <div class="apply-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Tutup</button>
+                        <button type="submit" id="applySubmit" class="btn btn-primary">Lamar Proyek</button>
+                    </div>
+                </form>
+            </aside>
         </div>
-
-        <!-- Form Apply -->
-        <form id="applyForm" method="POST" action="">
-            @csrf
-            <div id="applyInputs" class="form-group">
-                <label for="message">Pesan lamaran (opsional)</label>
-                <textarea name="message" id="message" class="form-control" rows="3" placeholder="Ceritakan singkat motivasi dan pengalaman relevanmu..."></textarea>
-            </div>
-
-            <div id="applyBlockedNotice" class="apply-blocked" role="status" hidden>
-                <div id="applyBlockedLabel" class="apply-blocked-label"></div>
-                <div id="applyBlockedMessage"></div>
-            </div>
-
-            <div class="apply-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeDetailModal()">Tutup</button>
-                <button type="submit" id="applySubmit" class="btn btn-primary">Lamar Proyek</button>
-            </div>
-        </form>
     </div>
 </div>
 
@@ -257,6 +270,8 @@ function openDetailModal(project, applyStatus) {
         })
         .catch(() => {});
 
+    document.querySelectorAll('#projectModal .apply-col--info, #projectModal .apply-side-scroll, #projectModal .apply-modal')
+        .forEach(el => { el.scrollTop = 0; });
     document.getElementById('projectModal').classList.add('active');
     document.querySelector('#projectModal .apply-modal-close').focus();
 }

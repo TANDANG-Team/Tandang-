@@ -159,6 +159,24 @@ class TalentController extends Controller
             return $project;
         });
 
+        // Filter kompensasi (rentang gaji). Kolom compensation berupa teks bebas, jadi nominalnya
+        // diurai di PHP; tidak ada perubahan skema database.
+        $salaryBounds = $this->salaryBounds();
+        $salaryMin = max(0, (int) $request->input('salary_min', 0));
+        $salaryMax = min($salaryBounds['max'], (int) $request->input('salary_max', $salaryBounds['max']));
+        if ($salaryMin > $salaryMax) {
+            [$salaryMin, $salaryMax] = [$salaryMax, $salaryMin];
+        }
+        $salaryActive = $salaryMin > 0 || $salaryMax < $salaryBounds['max'];
+
+        if ($salaryActive) {
+            // Proyek tanpa nominal (mis. "Sesuai kesepakatan") tidak bisa dibandingkan, jadi tidak ikut.
+            $projects = $projects->filter(function ($project) use ($salaryMin, $salaryMax) {
+                $amount = self::parseCompensation($project->compensation);
+                return $amount !== null && $amount >= $salaryMin && $amount <= $salaryMax;
+            })->values();
+        }
+
         $categories = Project::distinct()->pluck('category')->filter()->values();
         if ($categories->isEmpty()) {
             $categories = collect(['Kreatif', 'Operasional', 'Administrasi', 'Web Development', 'Desain Grafis', 'Digital Marketing']);
@@ -174,6 +192,13 @@ class TalentController extends Controller
             'categories'        => $categories,
             'applyStatuses'     => $this->applyService->getApplyStatuses($projects->concat($featuredProjects), $user),
             'filters'           => $request->only(['q', 'category', 'work_type', 'location']),
+            'salary'            => [
+                'min'    => $salaryMin,
+                'max'    => $salaryMax,
+                'bound'  => $salaryBounds['max'],
+                'step'   => $salaryBounds['step'],
+                'active' => $salaryActive,
+            ],
             'featuredProjects'  => $featuredProjects,
             'pageToken'         => Str::random(24),
         ]);
@@ -666,6 +691,55 @@ class TalentController extends Controller
         $featuredProjects->each($decorate);
 
         return [$projects, $featuredProjects];
+    }
+
+    /**
+     * Urai teks kompensasi bebas menjadi nominal rupiah.
+     * "650.000" → 650000, "Rp 1.500.000 / Proyek" → 1500000, "1,5 juta" → 1500000, "500rb" → 500000.
+     * Rentang ("500.000 - 1.000.000") memakai angka pertama. Tanpa angka → null.
+     */
+    public static function parseCompensation(?string $text): ?int
+    {
+        if ($text === null || trim($text) === '') {
+            return null;
+        }
+
+        if (! preg_match('/(\d[\d.,]*)\s*(juta|jt|ribu|rb|k)?/iu', $text, $m)) {
+            return null;
+        }
+
+        $number = rtrim($m[1], '.,');
+        $unit = strtolower($m[2] ?? '');
+
+        if ($unit === '') {
+            $value = (int) preg_replace('/\D/', '', $number);
+            return $value > 0 ? $value : null;
+        }
+
+        // Dengan satuan, koma/titik tunggal diperlakukan sebagai desimal (1,5 juta / 1.5 jt).
+        $normalized = str_replace(',', '.', $number);
+        if (substr_count($normalized, '.') > 1) {
+            $normalized = str_replace('.', '', $normalized);
+        }
+        $multiplier = in_array($unit, ['juta', 'jt'], true) ? 1_000_000 : 1_000;
+        $value = (int) round((float) $normalized * $multiplier);
+
+        return $value > 0 ? $value : null;
+    }
+
+    /** Batas atas slider gaji: nominal tertinggi proyek terbuka, dibulatkan ke atas. */
+    protected function salaryBounds(): array
+    {
+        $step = 50_000;
+        $highest = Project::openForTalent()
+            ->pluck('compensation')
+            ->map(fn ($c) => self::parseCompensation($c))
+            ->filter()
+            ->max();
+
+        $max = $highest ? (int) (ceil($highest / 500_000) * 500_000) : 5_000_000;
+
+        return ['max' => max($max, 500_000), 'step' => $step];
     }
 
     protected function getOrCreateTalentProfile($user): TalentProfile
