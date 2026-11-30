@@ -1,6 +1,7 @@
 @extends('talent.layout')
 
 @section('title', 'Cari Proyek')
+@section('surface_class', 'app-surface--bare')
 
 @section('content')
 @php
@@ -163,6 +164,18 @@
 
 @push('scripts')
 <script>
+// Kunci posisi filter: titik sticky = posisi awal filter, jadi filter tidak bergeser saat daftar proyek di-scroll.
+(function () {
+    const form = document.getElementById('finderForm');
+    if (!form) return;
+    const setTop = () => {
+        const top = Math.round(form.getBoundingClientRect().top + window.scrollY);
+        form.style.setProperty('--finder-top', top + 'px');
+    };
+    setTop();
+    window.addEventListener('resize', setTop);
+    window.addEventListener('load', setTop);
+})();
 (function () {
     const box = document.querySelector('[data-salary]');
     if (!box) return;

@@ -19,7 +19,6 @@ body {
 }
 
 /* ---------- Panel & kartu solid ---------- */
-.app-topnav,
 .finder-filter,
 .project-card.pcard,
 .project-card,
@@ -39,13 +38,33 @@ body {
     box-shadow: var(--card-shadow);
 }
 
-/* ---------- Navbar mengambang ---------- */
+/* ---------- Navbar mengambang: logo polos + 2 pill terpisah (menu & aksi) ---------- */
 .app-topnav {
-    top: 12px;
-    margin: 12px clamp(12px, 3vw, 40px) 16px;
-    border-radius: 20px;
-    padding: 12px 22px;
+    top: 0;
+    /* Lebar & jarak samping = .app-main, supaya logo/profil sejajar dengan tepi konten di bawahnya */
+    max-width: 1440px;
+    margin: 0 auto 8px;
+    padding: 14px clamp(12px, 3vw, 40px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
 }
+
+.topnav-links,
+.topnav-actions {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 18px;
+    padding: 6px;
+}
+
+.topnav-links { gap: 4px; }
+.topnav-links a { border-radius: 12px; }
+.topnav-actions { padding: 6px 8px 6px 10px; }
 
 .topnav-links a:hover { background: var(--surface-2); }
 
@@ -343,5 +362,19 @@ body {
 
 @media (max-width: 860px) {
     .apply-modal .modal-header { background: var(--surface); }
-    .app-topnav { margin: 8px; top: 8px; }
+    .app-topnav { margin: 0 auto 8px; top: 0; padding: 8px 12px; }
+}
+
+/* ---------- Surface polos (Cari Proyek): filter & daftar proyek jadi frame terpisah ---------- */
+.app-surface.app-surface--bare {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 8px 0 0;
+}
+
+@media (max-width: 900px) {
+    /* .app-main memakai padding 12px di breakpoint ini; samakan agar tetap sejajar */
+    .app-topnav { padding-left: 12px; padding-right: 12px; }
 }

@@ -306,12 +306,21 @@ body {
 
 .finder-filter {
     position: sticky;
-    top: 92px;
+    top: var(--finder-top, 110px);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 22px;
     background: #fff;
+    /* Scroll terpisah: filter punya scroll sendiri, tidak ikut panjang daftar proyek */
+    max-height: calc(100vh - var(--finder-top, 110px) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
 }
+
+.finder-filter::-webkit-scrollbar { width: 6px; }
+.finder-filter::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
 
 .finder-filter__head {
     display: flex;
@@ -1104,7 +1113,7 @@ body {
     .topnav-links { grid-area: links; justify-content: flex-start; }
     .topnav-menu .user-info { display: block; }
     .finder { grid-template-columns: 1fr; }
-    .finder-filter { position: static; }
+    .finder-filter { position: static; max-height: none; overflow: visible; }
     .finder-hero__sparkles { inset: 0 0 0 65%; }
 }
 

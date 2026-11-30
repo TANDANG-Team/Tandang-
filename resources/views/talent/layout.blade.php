@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/talent.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/tandang-features.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/tandang-dialog.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/talent-redesign.css') }}?v=6">
-    <link rel="stylesheet" href="{{ asset('css/talent-solid.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/talent-redesign.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/talent-solid.css') }}?v=4">
     @stack('styles')
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -94,7 +94,7 @@
 
         <!-- Main Content -->
         <main class="app-main">
-            <div class="app-surface">
+            <div class="app-surface @yield('surface_class')">
             @if(session('success'))
                 <div class="alert alert-success">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
